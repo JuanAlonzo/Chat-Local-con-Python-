@@ -1,29 +1,63 @@
 import { useState } from "react";
 
-function Login({ onLogin }) {
+const USERNAME_REGEX = /^[a-zA-Z0-9_-]{3,15}$/;
+
+function Login({ onLogin, initialError = "" }) {
   const [username, setUsername] = useState("");
+  const [localError, setLocalError] = useState("");
+
+  const displayError = localError || initialError;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (username.trim()) {
-      onLogin(username);
-    } else {
-      alert("Por favor ingresa un nombre de usuario.");
+    const trimmed = username.trim();
+
+    if (!trimmed) {
+      setLocalError("Por favor ingresa un nombre de usuario.");
+      return;
     }
+
+    if (!USERNAME_REGEX.test(trimmed)) {
+      setLocalError(
+        "El usuario debe tener entre 3 y 15 caracteres y solo contener letras, números, '-' o '_'."
+      );
+      return;
+    }
+
+    setLocalError("");
+    onLogin(trimmed);
   };
+
   return (
     <div className="login-container">
-      <h2>Iniciar Sesión</h2>
-      <form onSubmit={handleSubmit}>
+      <h2>Chat Local</h2>
+      <p className="login-subtitle">
+        Ingresa un alias para conectarte a la sala en tiempo real
+      </p>
+
+      {displayError && (
+        <div className="login-error" role="alert">
+          ⚠️ {displayError}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="login-form">
         <input
           type="text"
-          placeholder="Nombre de usuario"
+          placeholder="Ej: usuario_01"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={(e) => {
+            setUsername(e.target.value);
+            if (localError) setLocalError("");
+          }}
           maxLength={15}
+          autoFocus
         />
-        <button type="submit">Iniciar Sesión</button>
+        <button type="submit">Entrar al Chat</button>
       </form>
+      <small className="login-hint">
+        Permitido: 3-15 caracteres (letras, números, guion y guion bajo).
+      </small>
     </div>
   );
 }

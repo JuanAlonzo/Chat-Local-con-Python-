@@ -7,10 +7,17 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencias y compilación de producción
 node_modules
 dist
 dist-ssr
+.vite
+
+# Variables de entorno y secretos (manteniendo la plantilla .env.example)
+.env
+.env.*
 *.local
+!.env.example
 
 # Editor directories and files
 .vscode/*
