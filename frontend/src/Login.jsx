@@ -1,10 +1,12 @@
 import { useState } from "react";
+import QrModal from "./QrModal.jsx";
 
 const USERNAME_REGEX = /^[a-zA-Z0-9_-]{3,15}$/;
 
 function Login({ onLogin, initialError = "" }) {
   const [username, setUsername] = useState("");
   const [localError, setLocalError] = useState("");
+  const [showQrModal, setShowQrModal] = useState(false);
 
   const displayError = localError || initialError;
 
@@ -58,6 +60,18 @@ function Login({ onLogin, initialError = "" }) {
       <small className="login-hint">
         Permitido: 3-15 caracteres (letras, números, guion y guion bajo).
       </small>
+
+      <div className="login-qr-section">
+        <button
+          type="button"
+          onClick={() => setShowQrModal(true)}
+          className="qr-action-btn"
+        >
+          📱 Conectar celular con Código QR
+        </button>
+      </div>
+
+      <QrModal isOpen={showQrModal} onClose={() => setShowQrModal(false)} />
     </div>
   );
 }
